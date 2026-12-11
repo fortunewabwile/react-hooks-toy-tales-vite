@@ -14,6 +14,16 @@ useEffect(() => {
     .then((data) => setToys(data));
 }, []);
 
+function handleAddToy(newToy) {
+  fetch("http://localhost:3001/toys", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...newToy, likes: 0 }),
+  })
+    .then((r) => r.json())
+    .then((createdToy) => setToys([...toys, createdToy]));
+}
+
   function handleClick() {
     setShowForm((showForm) => !showForm);
   }
@@ -21,7 +31,7 @@ useEffect(() => {
   return (
     <>
       <Header />
-      {showForm ? <ToyForm /> : null}
+      {showForm ? <ToyForm onAddToy={handleAddToy} /> : null}
       <div className="buttonContainer">
         <button onClick={handleClick}>Add a Toy</button>
       </div>
