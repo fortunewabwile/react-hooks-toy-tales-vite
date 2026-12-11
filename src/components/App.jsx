@@ -31,6 +31,18 @@ function handleDonateToy(id) {
     });
 }
 
+function handleLikeToy(toy) {
+  fetch(`http://localhost:3001/toys/${toy.id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ likes: toy.likes + 1 }),
+  })
+    .then((r) => r.json())
+    .then((updatedToy) => {
+      setToys(toys.map((t) => (t.id === updatedToy.id ? updatedToy : t)));
+    });
+}
+
   function handleClick() {
     setShowForm((showForm) => !showForm);
   }
@@ -42,7 +54,7 @@ function handleDonateToy(id) {
       <div className="buttonContainer">
         <button onClick={handleClick}>Add a Toy</button>
       </div>
-      <ToyContainer toys={toys} onDonate={handleDonateToy} />
+      <ToyContainer toys={toys} onDonate={handleDonateToy} onLike={handleLikeToy} />
     </>
   );
 }
