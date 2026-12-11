@@ -24,6 +24,13 @@ function handleAddToy(newToy) {
     .then((createdToy) => setToys([...toys, createdToy]));
 }
 
+function handleDonateToy(id) {
+  fetch(`http://localhost:3001/toys/${id}`, { method: "DELETE" })
+    .then(() => {
+      setToys(toys.filter((toy) => toy.id !== id));
+    });
+}
+
   function handleClick() {
     setShowForm((showForm) => !showForm);
   }
@@ -35,7 +42,7 @@ function handleAddToy(newToy) {
       <div className="buttonContainer">
         <button onClick={handleClick}>Add a Toy</button>
       </div>
-      <ToyContainer toys={toys} />
+      <ToyContainer toys={toys} onDonate={handleDonateToy} />
     </>
   );
 }

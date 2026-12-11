@@ -1,58 +1,52 @@
 {
   "toys": [
     {
-      "id": "1",
+      "id": 1,
       "name": "Woody",
       "image": "http://www.pngmart.com/files/3/Toy-Story-Woody-PNG-Photos.png",
       "likes": 8
     },
     {
-      "id": "2",
+      "id": 2,
       "name": "Buzz Lightyear",
       "image": "http://www.pngmart.com/files/6/Buzz-Lightyear-PNG-Transparent-Picture.png",
       "likes": 14
     },
     {
-      "id": "3",
+      "id": 3,
       "name": "Mr. Potato Head",
       "image": "https://vignette.wikia.nocookie.net/universe-of-smash-bros-lawl/images/d/d8/Mr-potato-head-toy-story.gif/revision/latest?cb=20151129131217",
       "likes": 3
     },
     {
-      "id": "4",
+      "id": 4,
       "name": "Slinky Dog",
       "image": "https://www.freeiconspng.com/uploads/slinky-png-transparent-1.png",
       "likes": 4
     },
     {
-      "id": "5",
+      "id": 5,
       "name": "Rex",
       "image": "https://static.wikia.nocookie.net/pixar/images/a/a8/Rex_%28Toy_Story%29.png/revision/latest/scale-to-width-down/377?cb=20210221010941",
       "likes": 1
     },
     {
-      "id": "6",
+      "id": 6,
       "name": "Bo Peep",
       "image": "http://4.bp.blogspot.com/_OZHbJ8c71OM/Sog43CMFX2I/AAAAAAAADEs/0AKX0XslD4g/s400/bo.png",
       "likes": 2
     },
     {
-      "id": "7",
+      "id": 7,
       "name": "Hamm",
       "image": "https://cdn140.picsart.com/244090226021212.png?r1024x1024",
       "likes": 0
     },
     {
-      "id": "8",
+      "id": 8,
       "name": "Little Green Men",
       "image": "http://www.pngmart.com/files/3/Toy-Story-Alien-PNG-File.png",
       "likes": -2
-    },
-    {
-      "id": "2496",
-      "name": "Teddy Bear",
-      "image": "data:image/jpeg;base64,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",
-      "likes": 0
     }
   ]
 }
