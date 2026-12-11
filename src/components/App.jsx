@@ -7,13 +7,13 @@ import ToyContainer from "./ToyContainer";
 function App() {
   const [showForm, setShowForm] = useState(false);
   const [toys, setToys] = useState([]);
-
+// GET: fetch all toys when the page loads
 useEffect(() => {
   fetch("http://localhost:3001/toys")
     .then((r) => r.json())
     .then((data) => setToys(data));
 }, []);
-
+// POST: create a new toy with 0 likes
 function handleAddToy(newToy) {
   fetch("http://localhost:3001/toys", {
     method: "POST",
@@ -23,14 +23,14 @@ function handleAddToy(newToy) {
     .then((r) => r.json())
     .then((createdToy) => setToys([...toys, createdToy]));
 }
-
+// DELETE: remove a toy
 function handleDonateToy(id) {
   fetch(`http://localhost:3001/toys/${id}`, { method: "DELETE" })
     .then(() => {
       setToys(toys.filter((toy) => toy.id !== id));
     });
 }
-
+// PATCH: increase likes, keeping toy order
 function handleLikeToy(toy) {
   fetch(`http://localhost:3001/toys/${toy.id}`, {
     method: "PATCH",
